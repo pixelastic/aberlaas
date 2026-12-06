@@ -29,10 +29,10 @@ __ = {
    */
   async isAvailable(name, version) {
     const unscopedName = _.last(name.split('/'));
-    const tarball = `${encodePackageName(name)}/-/${unscopedName}-${version}.tgz`;
+    const tarballPath = `${encodePackageName(name)}/-/${unscopedName}-${version}.tgz`;
     // The registry sends max-age=300, so we ask intermediaries not to reuse an
     // earlier 404, and add a unique query parameter to bypass them
-    const url = `https://registry.yarnpkg.com/${tarball}?cb=${Date.now()}`;
+    const url = `https://registry.yarnpkg.com/${tarballPath}?cb=${Date.now()}`;
     const response = await __.fetch(url, {
       method: 'HEAD',
       headers: { 'Cache-Control': 'no-cache' },
