@@ -5,7 +5,8 @@ import { encodePackageName } from './encodePackageName.js';
 export let __;
 
 /**
- * Get the packages that are available on the npm registry at an exact version
+ * Get the packages whose tarball is available on the Yarn registry at an exact
+ * version
  * @param {string[]} packageNames - npm package names (may be scoped)
  * @param {string} version - The exact version each package must have
  * @returns {Promise<string[]>} Names of the packages available at that version
@@ -21,15 +22,17 @@ export async function getAvailablePackages(packageNames, version) {
 
 __ = {
   /**
-   * Check if one exact version of a package is on the registry
+   * Check if the tarball of one exact version of a package is on the registry
    * @param {string} name - npm package name (may be scoped)
    * @param {string} version - The exact version to look for
-   * @returns {Promise<boolean>} True when the registry knows this version
+   * @returns {Promise<boolean>} True when the registry serves this tarball
    */
   async isAvailable(name, version) {
-    const url = `https://registry.npmjs.org/${encodePackageName(name)}/${version}`;
+    const unscopedName = _.last(name.split('/'));
+    const tarball = `${encodePackageName(name)}/-/${unscopedName}-${version}.tgz`;
     // The registry sends max-age=300, so we ask intermediaries not to reuse an
-    // earlier 404
+    // earlier 404, and add a unique query parameter to bypass them
+    const url = `https://registry.yarnpkg.com/${tarball}?cb=${Date.now()}`;
     const response = await __.fetch(url, {
       method: 'HEAD',
       headers: { 'Cache-Control': 'no-cache' },
