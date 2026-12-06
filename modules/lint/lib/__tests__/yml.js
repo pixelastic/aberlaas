@@ -133,13 +133,13 @@ describe('lint/yml', () => {
     });
 
     it('should rewrite a badly formatted file', async () => {
-      await write('foo: "bar: baz"\n', hostPackagePath('foo.yml'));
+      await write("foo: 'bar: baz'\n", hostPackagePath('foo.yml'));
 
       await fix();
 
       const actual = await read(hostPackagePath('foo.yml'));
 
-      expect(actual).toBe("foo: 'bar: baz'");
+      expect(actual).toBe('foo: "bar: baz"');
     });
 
     it('should throw if an error remains after fixing', async () => {

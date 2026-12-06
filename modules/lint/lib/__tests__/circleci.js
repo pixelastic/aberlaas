@@ -137,13 +137,13 @@ describe('lint/circleci', () => {
     });
     it('should fix yml issues', async () => {
       vi.spyOn(__, 'validateConfig').mockReturnValue(true);
-      await write('foo: "bar: baz"\n', hostGitPath('.circleci/config.yml'));
+      await write("foo: 'bar: baz'\n", hostGitPath('.circleci/config.yml'));
 
       await fix();
 
       const actual = await read(hostGitPath('.circleci/config.yml'));
 
-      expect(actual).toBe("foo: 'bar: baz'");
+      expect(actual).toBe('foo: "bar: baz"');
     });
     it('should throw an error if config still invalid', async () => {
       vi.spyOn(__, 'hasCircleCiBin').mockReturnValue(true);
