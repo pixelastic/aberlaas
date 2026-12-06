@@ -1,3 +1,14 @@
+## v2.46.0
+
+[compare changes](https://github.com/pixelastic/aberlaas/compare/v2.45.0...v2.46.0)
+
+### Features
+
+- **lint:** Add ESLint configuration for YAML files
+  ([720c83e](https://github.com/pixelastic/aberlaas/commit/720c83e))
+- **lint:** Use ESLint for YAML linting and fixing
+  ([46ec144](https://github.com/pixelastic/aberlaas/commit/46ec144))
+
 ## Unreleased
 
 ### Features
