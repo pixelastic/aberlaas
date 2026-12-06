@@ -7,6 +7,7 @@ import configScripts from './scripts.js';
 import configToml from './toml.js';
 import configVitest from './vitest.js';
 import configVue from './vue.js';
+import configYml from './yml.js';
 
 export default [
   ...configJs,
@@ -16,6 +17,7 @@ export default [
   ...configJson,
   ...configMarkdown,
   ...configToml,
+  ...configYml,
   ...configScripts,
   ...configDocs,
 ];
