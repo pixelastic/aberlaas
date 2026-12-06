@@ -116,8 +116,8 @@ describe('release/publishToNpm', () => {
       __.pollPipelineStatus.mockImplementation(() => {
         pipelineDone = true;
       });
-      __.waitForNpmAvailability.mockImplementation(() => {
-        if (!pipelineDone) {
+      __.waitForNpmAvailability.mockImplementation((names) => {
+        if (names[0] === 'package-c' && !pipelineDone) {
           throw new Error('waitForNpmAvailability called before pipeline');
         }
       });
@@ -130,15 +130,79 @@ describe('release/publishToNpm', () => {
       );
     });
 
-    it('should not wait for npm availability when all packages are first-publish', async () => {
-      const onlyFirstPublish = {
-        ...releaseData,
-        allPackages: [firstPublishA, firstPublishB],
-      };
-      await publishToNpm(onlyFirstPublish);
+    it('should wait for npm availability of first-publish packages at the new version', async () => {
+      await publishToNpm(releaseData);
 
-      expect(__.waitForNpmAvailability).not.toHaveBeenCalled();
+      expect(__.waitForNpmAvailability).toHaveBeenCalledWith(
+        ['package-a', 'package-b'],
+        '2.0.0',
+      );
     });
+
+    it('should wait for first-publish packages after they are pushed', async () => {
+      let pushDone = false;
+      __.withOtpRetry.mockImplementation(async (items, callback) => {
+        await pMap(items, async (item) => {
+          await callback(item, '123456');
+        });
+        pushDone = true;
+      });
+      __.waitForNpmAvailability.mockImplementation((names) => {
+        if (names[0] === 'package-a' && !pushDone) {
+          throw new Error('waitForNpmAvailability called before push');
+        }
+      });
+
+      await publishToNpm(releaseData);
+
+      expect(__.waitForNpmAvailability).toHaveBeenCalledWith(
+        ['package-a', 'package-b'],
+        '2.0.0',
+      );
+    });
+
+    it('should wait for first-publish packages before triggering the pipeline', async () => {
+      let firstPublishWaitDone = false;
+      __.waitForNpmAvailability.mockImplementation((names) => {
+        if (names[0] === 'package-a') {
+          firstPublishWaitDone = true;
+        }
+      });
+      __.triggerPipeline.mockImplementation(() => {
+        if (!firstPublishWaitDone) {
+          throw new Error('triggerPipeline called before first-publish wait');
+        }
+        return 'pipeline-uuid';
+      });
+
+      await publishToNpm(releaseData);
+
+      expect(__.triggerPipeline).toHaveBeenCalled();
+    });
+
+    it.each([
+      {
+        title: 'no first-publish package',
+        allPackages: [trustedPublishPkg, trustedPublishPkgD],
+        expected: ['package-c', 'package-d'],
+      },
+      {
+        title: 'only first-publish packages',
+        allPackages: [firstPublishA, firstPublishB],
+        expected: ['package-a', 'package-b'],
+      },
+    ])(
+      'should wait only once when there are $title',
+      async ({ allPackages, expected }) => {
+        await publishToNpm({ ...releaseData, allPackages });
+
+        expect(__.waitForNpmAvailability).toHaveBeenCalledTimes(1);
+        expect(__.waitForNpmAvailability).toHaveBeenCalledWith(
+          expected,
+          '2.0.0',
+        );
+      },
+    );
 
     it('should skip CI trigger when all packages are first-publish', async () => {
       const onlyFirstPublish = {

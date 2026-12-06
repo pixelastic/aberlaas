@@ -39,6 +39,10 @@ export async function publishToNpm(releaseData) {
       await __.pushToRegistry(packageData, { otp });
     });
     progress.success('All first-publish packages published to npm');
+
+    // Wait until they are installable, so dependent packages can find them
+    const packageNames = _.map(firstPublishPackages, 'content.name');
+    await __.waitForNpmAvailability(packageNames, newVersion);
   }
 
   // Trusted publish via CircleCI pipeline
