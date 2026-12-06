@@ -1,9 +1,11 @@
-import { newFile, read, remove, tmpDirectory, write } from 'firost';
+import { absolute, gitRoot, newFile, read, remove, write } from 'firost';
 import { __ as helper, hostGitPath, mockHelperPaths } from 'aberlaas-helper';
 import { __, fix, run } from '../circleci.js';
 
 describe('lint/circleci', () => {
-  const testDirectory = tmpDirectory(`aberlaas/${describeName}`);
+  // IMPORTANT: This test MUST use a directory inside the repository (not /tmp system)
+  // because ESLint refuses to lint files outside of its base directory.
+  const testDirectory = absolute(gitRoot(), 'tmp/lint/circleci');
   beforeEach(async () => {
     mockHelperPaths(testDirectory);
     vi.spyOn(__, 'isRunningOnCircleCi').mockReturnValue(false);
@@ -36,7 +38,10 @@ describe('lint/circleci', () => {
         vi.spyOn(__, 'hasCircleCiBin').mockReturnValue(false);
       });
       it('should throw if yml is invalid', async () => {
-        await write('foo: bar\n bar: baz', hostGitPath('.circleci/config.yml'));
+        await write(
+          'foo: bar\n bar: baz\n',
+          hostGitPath('.circleci/config.yml'),
+        );
 
         let actual = null;
         try {
@@ -49,7 +54,7 @@ describe('lint/circleci', () => {
         expect(actual).toHaveProperty('message');
       });
       it('should return true if file is valid yml', async () => {
-        await write('foo: bar', hostGitPath('.circleci/config.yml'));
+        await write('foo: bar\n', hostGitPath('.circleci/config.yml'));
 
         const actual = await run();
 
@@ -66,7 +71,10 @@ describe('lint/circleci', () => {
         vi.spyOn(__, 'hasCircleCiBin').mockReturnValue(true);
       });
       it('should throw if yml is invalid', async () => {
-        await write('foo: bar\n bar: baz', hostGitPath('.circleci/config.yml'));
+        await write(
+          'foo: bar\n bar: baz\n',
+          hostGitPath('.circleci/config.yml'),
+        );
 
         let actual = null;
         try {
@@ -87,7 +95,7 @@ describe('lint/circleci', () => {
         vi.spyOn(__, 'validateConfig').mockImplementation(() => {
           throw new Error('foo bar');
         });
-        await write('foo: invalid', hostGitPath('.circleci/config.yml'));
+        await write('foo: invalid\n', hostGitPath('.circleci/config.yml'));
 
         let actual = null;
         try {
@@ -104,7 +112,7 @@ describe('lint/circleci', () => {
       });
       it('should return true if file is valid yml and valid config', async () => {
         vi.spyOn(__, 'validateConfig').mockReturnValue(true);
-        await write('foo: valid', hostGitPath('.circleci/config.yml'));
+        await write('foo: valid\n', hostGitPath('.circleci/config.yml'));
 
         const actual = await run();
 
@@ -116,7 +124,7 @@ describe('lint/circleci', () => {
           throw new Error('foo bar');
         });
 
-        await write('foo: valid', hostGitPath('.circleci/config.yml'));
+        await write('foo: valid\n', hostGitPath('.circleci/config.yml'));
 
         const actual = await run();
 
@@ -126,24 +134,24 @@ describe('lint/circleci', () => {
   });
   describe('fix', () => {
     beforeEach(() => {
-      vi.spyOn(helper, 'hostPackageRoot').mockReturnValue(tmpDirectory);
+      vi.spyOn(helper, 'hostPackageRoot').mockReturnValue(testDirectory);
     });
     it('should fix yml issues', async () => {
       vi.spyOn(__, 'validateConfig').mockReturnValue(true);
-      await write('    foo: "bar"', hostGitPath('.circleci/config.yml'));
+      await write('foo: "bar: baz"\n', hostGitPath('.circleci/config.yml'));
 
       await fix();
 
       const actual = await read(hostGitPath('.circleci/config.yml'));
 
-      expect(actual).toBe("foo: 'bar'");
+      expect(actual).toBe("foo: 'bar: baz'");
     });
     it('should throw an error if config still invalid', async () => {
       vi.spyOn(__, 'hasCircleCiBin').mockReturnValue(true);
       vi.spyOn(__, 'validateConfig').mockImplementation(() => {
         throw new Error('foo bar');
       });
-      await write('    foo: bar', hostGitPath('.circleci/config.yml'));
+      await write('foo: bar\n', hostGitPath('.circleci/config.yml'));
 
       let actual;
       try {
@@ -157,6 +165,18 @@ describe('lint/circleci', () => {
         'message',
         expect.stringMatching('foo bar'),
       );
+    });
+    it('should throw an error if yml still invalid', async () => {
+      await write('foo: bar\n bar: baz\n', hostGitPath('.circleci/config.yml'));
+
+      let actual = null;
+      try {
+        await fix();
+      } catch (err) {
+        actual = err;
+      }
+
+      expect(actual).toHaveProperty('code', 'ABERLAAS_LINT_YML_FIX');
     });
     it('should do nothing if no file', async () => {
       let actual = null;

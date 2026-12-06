@@ -1,54 +1,40 @@
-import path from 'node:path';
-import { _, pMap } from 'golgoth';
-import { firostError, read } from 'firost';
-import { findHostFiles, hostGitRoot } from 'aberlaas-helper';
-import yamlLint from 'yaml-lint';
-import { prettierFix } from './helpers/prettierFix.js';
+import { _ } from 'golgoth';
+import { firostError } from 'firost';
+import { findHostFiles } from 'aberlaas-helper';
+import { eslintRun } from './helpers/eslintRun.js';
 
 export let __;
 
 /**
  * Lint all files and display results.
  * @param {Array} userPatterns Patterns to narrow the search down
+ * @param {string} userConfigFile Custom config file to use
+ * @param {object} userOptions Options to pass to ESLint, including fix
  * @returns {boolean} True on success
  */
-export async function run(userPatterns) {
+export async function run(userPatterns, userConfigFile, userOptions = {}) {
   const files = await __.getInputFiles(userPatterns);
-  if (_.isEmpty(files)) {
+
+  try {
+    await eslintRun(files, userConfigFile, userOptions);
     return true;
+  } catch (err) {
+    throw firostError('ABERLAAS_LINT_YML', err.message);
   }
-
-  let hasErrors = false;
-  const errorMessages = [];
-  await pMap(files, async (filepath) => {
-    const input = await read(filepath);
-    try {
-      await yamlLint.lint(input);
-    } catch (error) {
-      hasErrors = true;
-      const relativePath = path.relative(hostGitRoot(), filepath);
-      errorMessages.push(`Invalid YAML: ${relativePath}`);
-      errorMessages.push(error.message);
-    }
-  });
-
-  if (hasErrors) {
-    throw firostError('ABERLAAS_LINT_YML', errorMessages.join('\n'));
-  }
-  return true;
 }
 
 /**
  * Autofix files in place
  * @param {Array} userPatterns Patterns to narrow the search down
+ * @param {string} userConfigFile Custom config file to use
  * @returns {boolean} True on success
  */
-export async function fix(userPatterns) {
-  const files = await __.getInputFiles(userPatterns);
-  if (_.isEmpty(files)) {
-    return true;
+export async function fix(userPatterns, userConfigFile) {
+  try {
+    return await run(userPatterns, userConfigFile, { fix: true });
+  } catch (err) {
+    throw firostError('ABERLAAS_LINT_YML_FIX', err.message);
   }
-  await __.prettierFix(files);
 }
 
 __ = {
@@ -62,12 +48,10 @@ __ = {
     // we only exclude it from the default patterns to avoid parallel read/write
     // races between the two linters.
     const filePatterns = _.isEmpty(userPatterns)
-      ? ['./**/*.yml', './**/*.yaml', '!./.circleci/config.yml']
+      ? ['./**/*.yml', '!./.circleci/config.yml']
       : userPatterns;
-    return await findHostFiles(filePatterns, ['.yml', '.yaml']);
+    return await findHostFiles(filePatterns, ['.yml']);
   },
-
-  prettierFix,
 };
 
 export default {

@@ -1,10 +1,13 @@
 import { _ } from 'golgoth';
-import { newFile, read, remove, tmpDirectory, write } from 'firost';
+import { absolute, gitRoot, newFile, read, remove, write } from 'firost';
 import { hostGitPath, hostPackagePath, mockHelperPaths } from 'aberlaas-helper';
 import { __, fix, run } from '../yml.js';
 
 describe('lint/yml', () => {
-  const testDirectory = tmpDirectory(`aberlaas/${describeName}`);
+  // IMPORTANT: This test MUST use a directory inside the repository (not /tmp system)
+  // because ESLint refuses to lint files outside of its base directory.
+  // This is an ESLint technical constraint, not a choice.
+  const testDirectory = absolute(gitRoot(), 'tmp/lint/yml');
   beforeEach(async () => {
     mockHelperPaths(testDirectory);
   });
@@ -20,13 +23,13 @@ describe('lint/yml', () => {
         expected: true,
         userPatterns: null,
       },
-      { filepath: 'data/something.yaml', expected: true, userPatterns: null },
       {
         filepath: 'src/config/data.yml',
         expected: true,
         userPatterns: null,
       },
       // Default exclude
+      { filepath: 'data/something.yaml', expected: false, userPatterns: null },
       { filepath: 'src/index.json', expected: false, userPatterns: null },
       { filepath: 'dist/script.yml', expected: false, userPatterns: null },
       // Owned by the circleci linter
@@ -69,9 +72,9 @@ describe('lint/yml', () => {
   });
 
   describe('run', () => {
-    it('should run on all yml files and return true if all passes', async () => {
-      await write('foo: bar', hostPackagePath('foo.yml'));
-      await write('foo: bar', hostPackagePath('foo.yaml'));
+    it('should run on all .yml files and return true if all passes', async () => {
+      await write('foo: bar\n', hostPackagePath('foo.yml'));
+      await write('foo: bar\n', hostPackagePath('deep/bar.yml'));
 
       const actual = await run();
 
@@ -82,9 +85,12 @@ describe('lint/yml', () => {
 
       expect(actual).toBe(true);
     });
-    it('should throw if a file errors', async () => {
-      await write('foo: bar', hostPackagePath('good.yml'));
-      await write('foo: ****', hostPackagePath('bad.yml'));
+    it.each([
+      { title: 'style error', content: 'foo: "bar"\n' },
+      { title: 'syntax error', content: 'foo: bar\n bar: baz\n' },
+    ])('should throw on a $title', async ({ content }) => {
+      await write('foo: bar\n', hostPackagePath('good.yml'));
+      await write(content, hostPackagePath('bad.yml'));
 
       let actual = null;
       try {
@@ -94,12 +100,15 @@ describe('lint/yml', () => {
       }
 
       expect(actual).toHaveProperty('code', 'ABERLAAS_LINT_YML');
-      expect(actual).toHaveProperty('message');
+      expect(actual).toHaveProperty(
+        'message',
+        expect.stringContaining('bad.yml'),
+      );
     });
     it('should throw all error message if a file fails', async () => {
-      await write('foo: bar', hostPackagePath('good.yml'));
-      await write('foo: ****', hostPackagePath('foo.yml'));
-      await write('foo: ****', hostPackagePath('deep/bar.yaml'));
+      await write('foo: bar\n', hostPackagePath('good.yml'));
+      await write('foo: "bar"\n', hostPackagePath('foo.yml'));
+      await write('foo: "bar"\n', hostPackagePath('deep/bar.yml'));
 
       let actual = null;
       try {
@@ -114,37 +123,38 @@ describe('lint/yml', () => {
       );
       expect(actual).toHaveProperty(
         'message',
-        expect.stringContaining('deep/bar.yaml'),
+        expect.stringContaining('deep/bar.yml'),
       );
     });
   });
   describe('fix', () => {
-    it('should call prettierFix with the correct files', async () => {
-      vi.spyOn(__, 'prettierFix').mockReturnValue();
+    it('stop early if no file found', async () => {
+      const actual = await fix();
 
-      await write('foo: bar', hostPackagePath('test.yml'));
-
-      await fix();
-
-      expect(__.prettierFix).toHaveBeenCalledWith([
-        expect.stringContaining('test.yml'),
-      ]);
+      expect(actual).toBe(true);
     });
 
-    it('should fix files end-to-end', async () => {
-      await write('    foo: "bar"', hostPackagePath('foo.yml'));
+    it('should rewrite a badly formatted file', async () => {
+      await write('foo: "bar: baz"\n', hostPackagePath('foo.yml'));
 
       await fix();
 
       const actual = await read(hostPackagePath('foo.yml'));
 
-      expect(actual).toBe("foo: 'bar'");
+      expect(actual).toBe("foo: 'bar: baz'");
     });
 
-    it('stop early if no file found', async () => {
-      const actual = await run();
+    it('should throw if an error remains after fixing', async () => {
+      await write('foo: bar\n bar: baz\n', hostPackagePath('foo.yml'));
 
-      expect(actual).toBe(true);
+      let actual = null;
+      try {
+        await fix();
+      } catch (err) {
+        actual = err;
+      }
+
+      expect(actual).toHaveProperty('code', 'ABERLAAS_LINT_YML_FIX');
     });
   });
 });

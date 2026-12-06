@@ -4949,7 +4949,6 @@ __metadata:
     prettier-plugin-tailwindcss: "npm:0.8.1"
     stylelint: "npm:18.1.0"
     vue-eslint-parser: "npm:10.4.2"
-    yaml-lint: "npm:1.7.0"
   languageName: unknown
   linkType: soft
 
@@ -5727,7 +5726,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"async@npm:^3.0.0, async@npm:^3.1.0, async@npm:^3.2.0":
+"async@npm:^3.1.0, async@npm:^3.2.0":
   version: 3.2.3
   resolution: "async@npm:3.2.3"
   checksum: 10c0/109780c846f05109dde14412d916ae4ed6daf6f9aad0c4aa1dcf0d4da775a3a9e35e0e06e4e06ad9fed66f99ca15549da16f2f243c56103b346e9d3bcd9c943f
@@ -7469,13 +7468,6 @@ __metadata:
   version: 0.6.1
   resolution: "connect-livereload@npm:0.6.1"
   checksum: 10c0/703b36996ed6ff928744dd35881d624574dcd7c56e8e5a800fa6125e7892daa80f400a48d74a004ca514c666e9e94cdf5043648059181f3579dd51e3e2c19b36
-  languageName: node
-  linkType: hard
-
-"consola@npm:^2.15.3":
-  version: 2.15.3
-  resolution: "consola@npm:2.15.3"
-  checksum: 10c0/34a337e6b4a1349ee4d7b4c568484344418da8fdb829d7d71bfefcd724f608f273987633b6eef465e8de510929907a092e13cb7a28a5d3acb3be446fcc79fd5e
   languageName: node
   linkType: hard
 
@@ -11404,7 +11396,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"globby@npm:^11.0.1, globby@npm:^11.0.3, globby@npm:^11.1.0":
+"globby@npm:^11.0.1, globby@npm:^11.0.3":
   version: 11.1.0
   resolution: "globby@npm:11.1.0"
   dependencies:
@@ -12365,7 +12357,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ini@npm:2.0.0, ini@npm:^2.0.0":
+"ini@npm:2.0.0":
   version: 2.0.0
   resolution: "ini@npm:2.0.0"
   checksum: 10c0/2e0c8f386369139029da87819438b20a1ff3fe58372d93fb1a86e9d9344125ace3a806b8ec4eb160a46e64cbc422fe68251869441676af49b7fc441af2389c25
@@ -13228,7 +13220,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"js-yaml@npm:^4.0.0, js-yaml@npm:^4.1.0":
+"js-yaml@npm:^4.0.0":
   version: 4.1.0
   resolution: "js-yaml@npm:4.1.0"
   dependencies:
@@ -15667,18 +15659,6 @@ __metadata:
   version: 2.0.3
   resolution: "natural-orderby@npm:2.0.3"
   checksum: 10c0/e46508c89b8217c752a25feb251dd9229354cbbb7f3cc9263db94138732ef2cf0b3428e5ad517cffe8c9a295512721123a1c88d560dab3ae2ad5d9e8d83868c7
-  languageName: node
-  linkType: hard
-
-"nconf@npm:^0.12.0":
-  version: 0.12.0
-  resolution: "nconf@npm:0.12.0"
-  dependencies:
-    async: "npm:^3.0.0"
-    ini: "npm:^2.0.0"
-    secure-keys: "npm:^1.0.0"
-    yargs: "npm:^16.1.1"
-  checksum: 10c0/1fb32e06d65b9acf16eadc15b095be57fce123b8bc47b912c2e15ea51f798cb66c7614bc19aaf79219209e42b5e4d4fac362825be3485a92ab9e2e541cda4b0f
   languageName: node
   linkType: hard
 
@@ -19613,13 +19593,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"secure-keys@npm:^1.0.0":
-  version: 1.0.0
-  resolution: "secure-keys@npm:1.0.0"
-  checksum: 10c0/5a239502cd1af4daede26db476cf6d6be9ae4b6512ec9bb74bb9254be82e039938407486582fbbbdfe2d1a03a95c3a35f2005ec21172a60236ba3dff1788d603
-  languageName: node
-  linkType: hard
-
 "seek-bzip@npm:^1.0.5":
   version: 1.0.6
   resolution: "seek-bzip@npm:1.0.6"
@@ -22698,20 +22671,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"yaml-lint@npm:1.7.0":
-  version: 1.7.0
-  resolution: "yaml-lint@npm:1.7.0"
-  dependencies:
-    consola: "npm:^2.15.3"
-    globby: "npm:^11.1.0"
-    js-yaml: "npm:^4.1.0"
-    nconf: "npm:^0.12.0"
-  bin:
-    yamllint: dist/cli.js
-  checksum: 10c0/ba1c1e959c7bdaa660f64dd14892423d4473f3e407fee705961e196daa933019542c002cca9ae0a7187b3a78f2563ea29093eaac5cc3b4237a7891a782eca47e
-  languageName: node
-  linkType: hard
-
 "yaml@npm:2.9.1, yaml@npm:^2.0.0, yaml@npm:^2.9.1":
   version: 2.9.1
   resolution: "yaml@npm:2.9.1"
@@ -22773,7 +22732,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"yargs@npm:^16.0.0, yargs@npm:^16.1.1":
+"yargs@npm:^16.0.0":
   version: 16.2.0
   resolution: "yargs@npm:16.2.0"
   dependencies:
