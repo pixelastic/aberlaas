@@ -30,8 +30,8 @@ tags:
 
   it.each([
     {
-      title: 'double quotes',
-      input: 'name: "foo"\n',
+      title: 'single quotes',
+      input: "name: 'foo'\n",
       expected: 'yml/quotes',
     },
     {

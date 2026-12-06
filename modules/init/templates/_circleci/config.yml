@@ -6,7 +6,7 @@ parameters:
     default: false
   packages:
     type: string
-    default: ''
+    default: ""
 
 aliases:
   - &defaults

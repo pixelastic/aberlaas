@@ -30,7 +30,7 @@ export default [
       'yml/no-trailing-spaces': ['error'],
       'yml/no-trailing-zeros': ['error'],
       'yml/plain-scalar': ['error'],
-      'yml/quotes': ['error', { prefer: 'single', avoidEscape: true }],
+      'yml/quotes': ['error', { prefer: 'double', avoidEscape: true }],
       'yml/spaced-comment': ['error'],
       'yml/vue-custom-block/no-parsing-error': ['error'],
 
