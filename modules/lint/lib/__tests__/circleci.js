@@ -3,8 +3,7 @@ import { __ as helper, hostGitPath, mockHelperPaths } from 'aberlaas-helper';
 import { __, fix, run } from '../circleci.js';
 
 describe('lint/circleci', () => {
-  // IMPORTANT: This test MUST use a directory inside the repository (not /tmp system)
-  // because ESLint refuses to lint files outside of its base directory.
+  // ESLint refuses to lint files outside the repository
   const testDirectory = absolute(gitRoot(), 'tmp/lint/circleci');
   beforeEach(async () => {
     mockHelperPaths(testDirectory);

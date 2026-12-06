@@ -4,9 +4,7 @@ import { hostGitPath, hostPackagePath, mockHelperPaths } from 'aberlaas-helper';
 import { __, fix, run } from '../yml.js';
 
 describe('lint/yml', () => {
-  // IMPORTANT: This test MUST use a directory inside the repository (not /tmp system)
-  // because ESLint refuses to lint files outside of its base directory.
-  // This is an ESLint technical constraint, not a choice.
+  // ESLint refuses to lint files outside the repository
   const testDirectory = absolute(gitRoot(), 'tmp/lint/yml');
   beforeEach(async () => {
     mockHelperPaths(testDirectory);
