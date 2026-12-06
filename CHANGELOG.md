@@ -1,3 +1,10 @@
+## Unreleased
+
+### Features
+
+- **lint:** Lint and fix `.yml` files with ESLint (eslint-plugin-yml) instead of
+  yaml-lint and Prettier
+
 ## v2.45.0
 
 [compare changes](https://github.com/pixelastic/aberlaas/compare/v2.44.0...v2.45.0)

@@ -5,15 +5,15 @@ title: aberlaas
 <div class="lead">Scaffold your JavaScript projects with consistent config for tests, lint, release and CI.</div>
 
 `aberlaas` is a wrapper around Jest, ESLint, Prettier, etc and their plugins so
-you only install one package in your `devDependencies` instead of dozens. 
+you only install one package in your `devDependencies` instead of dozens.
 
 I created this module because I got tired of copy-pasting the same configuration
 files from project to project. With one _meta_ module to handle all the tooling,
 I could get started on a new project in minutes instead of hours.
 
 Using `aberlaas` on every project ensured my linting rules and release process
-is consistent across my projects. Of course, if you don't like the defaults
-it's shipped with, you can override them as all configuration files are exposed.
+is consistent across my projects. Of course, if you don't like the defaults it's
+shipped with, you can override them as all configuration files are exposed.
 
 ## Installation
 
@@ -41,30 +41,27 @@ with `aberlaas`.
 
 ---
 
-
-
-
 The following table lists all the scripts added:
 
-| Script                     | Description                                               |
-| -------------------------- | --------------------------------------------------------- |
-| `yarn run test`            | Run tests using Jest                                      |
-| `yarn run test:watch`      | Run tests using Jest in watch mode                        |
-| `yarn run ci`              | Run testing and linting in CI                             |
-| `yarn run release`         | Release the module on npm                                 |
+| Script                | Description                        |
+| --------------------- | ---------------------------------- |
+| `yarn run test`       | Run tests using Jest               |
+| `yarn run test:watch` | Run tests using Jest in watch mode |
+| `yarn run ci`         | Run testing and linting in CI      |
+| `yarn run release`    | Release the module on npm          |
 
 ## Testing (with Vitest)
 
-`aberlaas test` to run all the Vitest tests in `./lib`. You can alter the behavior
-with the following options:
+`aberlaas test` to run all the Vitest tests in `./lib`. You can alter the
+behavior with the following options:
 
-| CLI Argument  | Default value      | Description                                                  |
-| ------------- | ------------------ | ------------------------------------------------------------ |
-| `[...]`       | `./lib`            | Files and directories to test.                               |
-| `--config`    | `vite.config.js`   | Vitest config file to use                                    |
-| `--watch`     | `false`            | If enabled, will listen for changes on files and rerun tests |
-| `--fail-fast` | `false`            | If enabled, will stop as soon as one test fails              |
-| `--only-slow` | `false`            | If enabled, will run only tests marked with `.slow()`        |
+| CLI Argument  | Default value    | Description                                                  |
+| ------------- | ---------------- | ------------------------------------------------------------ |
+| `[...]`       | `./lib`          | Files and directories to test.                               |
+| `--config`    | `vite.config.js` | Vitest config file to use                                    |
+| `--watch`     | `false`          | If enabled, will listen for changes on files and rerun tests |
+| `--fail-fast` | `false`          | If enabled, will stop as soon as one test fails              |
+| `--only-slow` | `false`          | If enabled, will run only tests marked with `.slow()`        |
 
 Note that you can also pass any other command-line flag and they will be passed
 directly to Vitest under the hood.
@@ -107,8 +104,8 @@ const actual = await captureOutput(async () => {
 // actual.stdout = ['foo']
 ```
 
-[dedent][3] is included in all tests, so you can
-write multiline strings without having to break your indentation.
+[dedent][3] is included in all tests, so you can write multiline strings without
+having to break your indentation.
 
 ```javascript
 describe('moduleName', () => {
@@ -128,11 +125,11 @@ describe('moduleName', () => {
 
 ## Precommit hooks
 
-`aberlaas` uses `lint-staged` to make sure all committed code
-follows your coding standard.
+`aberlaas` uses `lint-staged` to make sure all committed code follows your
+coding standard.
 
-All `css`, `js`, `json`, `md` and `yml` files will be checked for parsing errors
-(using `aberlaas lint` internally), and if errors are found it will attempt to
+All `css`, `js`, `json`, `md` and `yml` files will be linted (using
+`aberlaas lint` internally), and if errors are found it will attempt to
 automatically fix them. If errors persist, it will prevent the commit and let
 you know which file contains errors so you can fix them before committing again.
 
@@ -147,8 +144,8 @@ skip the hooks.
 
 ## Releasing
 
-`aberlaas release` will release the package to npm. It will update
-the version in `package.json` as well as creating the related git tag.
+`aberlaas release` will release the package to npm. It will update the version
+in `package.json` as well as creating the related git tag.
 
 When called without arguments, it will prompt you for the next version to
 package. If called with an argument, this will be used as the next version
@@ -192,8 +189,8 @@ manually.
 This option is not enabled by default. If you need it, you need to follow those
 steps:
 
-- Run `aberlaas setup --auto-release`. It will setup the required `ENV` variables
-  and ssh keys
+- Run `aberlaas setup --auto-release`. It will setup the required `ENV`
+  variables and ssh keys
 - Update your `aberlaas ci` script to `aberlaas ci --auto-release`
 - Uncomment the `add_ssh_keys` in your `.circleci.yml` file
 
@@ -206,9 +203,9 @@ exported by the package and thus can be `require`d in userland.
 extends the configuration exported in the previous files. Copying files to
 userland allows user to change the files if they want to change the behavior.
 
-`.eslintrc.js`, `.stylelintrc.js` and `jest.config.js` are local
-configuration files for `aberlaas` itself. They eat their own dog food by
-referencing the same configs as above.
+`.eslintrc.js`, `.stylelintrc.js` and `jest.config.js` are local configuration
+files for `aberlaas` itself. They eat their own dog food by referencing the same
+configs as above.
 
 ## Where does the name Aberlaas come from?
 

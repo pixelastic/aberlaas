@@ -72,7 +72,7 @@ module.exports = {
         },
         {
           title: 'YAML',
-          href: 'lint/yaml',
+          href: 'lint/yml',
         },
       ],
     },
