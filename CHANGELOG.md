@@ -1,3 +1,14 @@
+## v2.48.0
+
+[compare changes](https://github.com/pixelastic/aberlaas/compare/v2.47.0...v2.48.0)
+
+### Features
+
+- **lint:** Add rule to disallow toThrow and toThrowError in expect chains
+  ([0940a7c](https://github.com/pixelastic/aberlaas/commit/0940a7c))
+- **lint:** Add no-to-throw custom eslint rule for vitest
+  ([84179cb](https://github.com/pixelastic/aberlaas/commit/84179cb))
+
 ## v2.47.0
 
 [compare changes](https://github.com/pixelastic/aberlaas/compare/v2.46.0...v2.47.0)
