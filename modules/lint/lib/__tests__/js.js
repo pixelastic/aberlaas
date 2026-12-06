@@ -158,6 +158,11 @@ describe('lint/js', () => {
           "it('works', () => {\n  const mock = vi.fn();\n  mock.mockResolvedValue(1);\n  expect(mock).toHaveBeenCalled();\n});\n",
         expected: 'aberlaas-test/prefer-mock-return-value',
       },
+      {
+        title: 'custom vitest no-to-throw',
+        input: "it('works', () => {\n  expect(() => foo()).toThrow();\n});\n",
+        expected: 'aberlaas-test/no-to-throw',
+      },
     ])(
       'should report $title rule violations in test files',
       async ({ input, expected }) => {

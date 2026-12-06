@@ -1,5 +1,6 @@
 import pluginVitest from '@vitest/eslint-plugin';
 import ruleNoManualMockCleanup from './rules/test/no-manual-mock-cleanup.js';
+import ruleNoToThrow from './rules/test/no-to-throw.js';
 import rulePreferExpectToHaveProperty from './rules/test/prefer-expect-to-have-property.js';
 import rulePreferMockReturnValue from './rules/test/prefer-mock-return-value.js';
 
@@ -35,6 +36,7 @@ export default [
       'aberlaas-test': {
         rules: {
           'no-manual-mock-cleanup': ruleNoManualMockCleanup,
+          'no-to-throw': ruleNoToThrow,
           'prefer-expect-to-have-property': rulePreferExpectToHaveProperty,
           'prefer-mock-return-value': rulePreferMockReturnValue,
         },
@@ -91,6 +93,7 @@ export default [
 
       // Aberlaas custom rules
       'aberlaas-test/no-manual-mock-cleanup': ['error'],
+      'aberlaas-test/no-to-throw': ['error'],
       'aberlaas-test/prefer-expect-to-have-property': ['error'],
       'aberlaas-test/prefer-mock-return-value': ['error'],
     },
