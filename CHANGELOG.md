@@ -1,3 +1,14 @@
+## v2.47.0
+
+[compare changes](https://github.com/pixelastic/aberlaas/compare/v2.46.0...v2.47.0)
+
+### Features
+
+- **release:** Verify package availability via Yarn registry tarball URLs
+  ([082050c](https://github.com/pixelastic/aberlaas/commit/082050c))
+- **release:** Wait for first-publish packages to be available on npm
+  ([e969ca3](https://github.com/pixelastic/aberlaas/commit/e969ca3))
+
 ## v2.46.0
 
 [compare changes](https://github.com/pixelastic/aberlaas/compare/v2.45.0...v2.46.0)
