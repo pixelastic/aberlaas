@@ -1,3 +1,12 @@
+## v2.50.0
+
+[compare changes](https://github.com/pixelastic/aberlaas/compare/v2.49.0...v2.50.0)
+
+### Features
+
+- **helper:** Add `_COMMAND` env vars to avoid exposing tokens
+  ([f78ec68](https://github.com/pixelastic/aberlaas/commit/f78ec68))
+
 ## v2.49.0
 
 [compare changes](https://github.com/pixelastic/aberlaas/compare/v2.48.0...v2.49.0)
