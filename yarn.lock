@@ -1632,16 +1632,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@es-joy/jsdoccomment@npm:~1.2.7":
-  version: 1.2.7
-  resolution: "@es-joy/jsdoccomment@npm:1.2.7"
+"@es-joy/jsdoccomment@npm:~1.2.9":
+  version: 1.2.9
+  resolution: "@es-joy/jsdoccomment@npm:1.2.9"
   dependencies:
     "@types/estree": "npm:^1.0.11"
     "@typescript-eslint/types": "npm:^8.74.0"
     comment-parser: "npm:1.4.11"
     esquery: "npm:^1.7.0"
     jsdoc-type-pratt-parser: "npm:~9.5.1"
-  checksum: 10c0/f3c456d75d48e9ebb87bd9a269eb844a749230b3399b39f17836944d56cf805b23ab7b6e45f0fde0f7b4aeb6fa6e18903fb4cf48e0d8e7d5fa641451403a0555
+  checksum: 10c0/da6b00722de64e0ba233db4532fb631bfd1ff14338c44b6c6bdfda590ab0025ea8e5ea07bc0629d62bae1c20bd7bb71b862d83aba8d32da52813aaadee57df3c
   languageName: node
   linkType: hard
 
@@ -4926,8 +4926,8 @@ __metadata:
     ci-info: "npm:4.5.0"
     eslint: "npm:10.17.0"
     eslint-config-prettier: "npm:10.2.0"
-    eslint-plugin-import-x: "npm:4.20.1"
-    eslint-plugin-jsdoc: "npm:65.8.0"
+    eslint-plugin-import-x: "npm:4.20.2"
+    eslint-plugin-jsdoc: "npm:65.8.3"
     eslint-plugin-n: "npm:18.6.0"
     eslint-plugin-package-json: "npm:1.15.0"
     eslint-plugin-prettier: "npm:5.5.7"
@@ -4938,7 +4938,7 @@ __metadata:
     globals: "npm:17.15.0"
     golgoth: "npm:4.1.1"
     jsonc-eslint-parser: "npm:3.3.2"
-    prettier: "npm:3.10.2"
+    prettier: "npm:3.10.3"
     prettier-plugin-tailwindcss: "npm:0.8.1"
     stylelint: "npm:18.2.0"
     vue-eslint-parser: "npm:10.5.1"
@@ -9275,9 +9275,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-import-x@npm:4.20.1":
-  version: 4.20.1
-  resolution: "eslint-plugin-import-x@npm:4.20.1"
+"eslint-plugin-import-x@npm:4.20.2":
+  version: 4.20.2
+  resolution: "eslint-plugin-import-x@npm:4.20.2"
   dependencies:
     cjs-module-lexer: "npm:^2.2.1"
     comment-parser: "npm:^1.4.1"
@@ -9301,16 +9301,16 @@ __metadata:
       optional: true
     eslint-import-resolver-node:
       optional: true
-  checksum: 10c0/639784436acd3cddaae57472c68dda6bef403921b22521770cbb813d218acae58e655696f78a1a6ccfef1aa9a832c68f2e7ea0ed52f29ee5c995086077cae663
+  checksum: 10c0/da3f1ca652b0a4baed8d3c44e0cceca59eb9e6de07f34e46dec78d224197b0da48d1f777278e64e7227168afc980e59759259acf90bc84b0e97a1a67b90db552
   languageName: node
   linkType: hard
 
-"eslint-plugin-jsdoc@npm:65.8.0":
-  version: 65.8.0
-  resolution: "eslint-plugin-jsdoc@npm:65.8.0"
+"eslint-plugin-jsdoc@npm:65.8.3":
+  version: 65.8.3
+  resolution: "eslint-plugin-jsdoc@npm:65.8.3"
   dependencies:
     "@es-joy/escodegen": "npm:^5.0.1"
-    "@es-joy/jsdoccomment": "npm:~1.2.7"
+    "@es-joy/jsdoccomment": "npm:~1.2.9"
     "@es-joy/resolve.exports": "npm:1.2.0"
     "@typescript-eslint/utils": "npm:^8.74.0"
     are-docs-informative: "npm:^0.1.1"
@@ -9331,7 +9331,7 @@ __metadata:
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10c0/6df3a4404091cfca742b075df8968688e40d4168a9c7e3d0e13bada804c74d147e4aac33911b747f4b3450a4430ec1729ac6aebcdfc103ea99763bfa03e2fbda
+  checksum: 10c0/d19f3cd401e38f655b290586a29100fc81934746efd1116b125463caed6f819297a057322868840b44c01f4dae5f9c24249b51810dd308402a3e8eabf9fafd59
   languageName: node
   linkType: hard
 
@@ -18315,12 +18315,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prettier@npm:3.10.2":
-  version: 3.10.2
-  resolution: "prettier@npm:3.10.2"
+"prettier@npm:3.10.3":
+  version: 3.10.3
+  resolution: "prettier@npm:3.10.3"
   bin:
     prettier: bin/prettier.cjs
-  checksum: 10c0/827f6f739cf44e9fda5ac2da2cb7da16687c236d92faefa6a4b7d655a6785b5f9d73b319567c4ef8c4626778a8b6a773f2324731b8f1391db83fdb808034b1dc
+  checksum: 10c0/28437b5b3df06d93413e9e058a831896d1489eb685007ce88305a859127ec756ca59d7a50869b4165b01b7f0d18c334d24976848c2f1a63259b2b94db83fa471
   languageName: node
   linkType: hard
 
