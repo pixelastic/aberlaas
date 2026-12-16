@@ -38,7 +38,9 @@ yarn run aberlaas init
 # Optional: Configure external services (GitHub, CircleCI, Renovate)
 # You might need:
 # - `ABERLAAS_GITHUB_TOKEN` - GitHub token with 'repo' scope
+#   (or `ABERLAAS_GITHUB_TOKEN_COMMAND`, a command that prints it)
 # - `ABERLAAS_CIRCLECI_TOKEN` - CircleCI token
+#   (or `ABERLAAS_CIRCLECI_TOKEN_COMMAND`, a command that prints it)
 yarn run aberlaas setup
 
 ```

@@ -1,5 +1,6 @@
 // Helper
 export { findHostFiles } from './helper.js';
+export { getEnvToken } from './getEnvToken.js';
 export { getConfig } from './helper.js';
 export { getConfigPath } from './helper.js';
 export { hostGitPath } from './helper.js';

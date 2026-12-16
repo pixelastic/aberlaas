@@ -1,14 +1,15 @@
 import { _, got } from 'golgoth';
 import { firostError } from 'firost';
+import { getEnvToken } from 'aberlaas-helper';
 
 export let __;
 
 /**
  * Check if a CircleCI token is available
- * @returns {boolean} True if a token is defined
+ * @returns {Promise<boolean>} True if a token is defined
  */
-export function hasToken() {
-  return !!__.token();
+export async function hasToken() {
+  return !!(await __.token());
 }
 
 /**
@@ -18,7 +19,7 @@ export function hasToken() {
  * @returns {object} Object returned by the API
  */
 export async function api(urlPath, userGotOptions = {}) {
-  const token = __.token();
+  const token = await __.token();
   const apiUrl = `https://circleci.com/api/v1.1/${urlPath}?circle-token=${token}`;
   const defaultGotOptions = {
     responseType: 'json',
@@ -37,11 +38,18 @@ export async function api(urlPath, userGotOptions = {}) {
 
 __ = {
   /**
-   * Returns the CircleCI token saved in ENV
-   * @returns {string} The CircleCI token
+   * Returns the CircleCI token, from ENV or from its command
+   * @returns {Promise<string|undefined>} The CircleCI token, undefined if none
    */
-  token() {
-    return process.env.ABERLAAS_CIRCLECI_TOKEN;
+  async token() {
+    try {
+      return await __.getEnvToken('CIRCLECI');
+    } catch (error) {
+      if (error.code !== 'ABERLAAS_HELPER_NO_TOKEN') {
+        throw error;
+      }
+    }
   },
+  getEnvToken,
   got,
 };

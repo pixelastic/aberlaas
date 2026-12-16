@@ -1,4 +1,5 @@
-import { __, api } from '../circleci.js';
+import { firostError } from 'firost';
+import { __, api, hasToken } from '../circleci.js';
 
 describe('setup/helpers/circleci', () => {
   describe('api', () => {
@@ -28,6 +29,28 @@ describe('setup/helpers/circleci', () => {
         expect.objectContaining({ responseType: 'json' }),
       );
       expect(actual).toHaveProperty('reponame', 'aberlaas');
+    });
+  });
+
+  describe('hasToken', () => {
+    it.each([
+      { title: 'token found', token: 'abc', expected: true },
+      {
+        title: 'no token found',
+        error: firostError('ABERLAAS_HELPER_NO_TOKEN', 'nope'),
+        expected: false,
+      },
+    ])('', async ({ token, error, expected }) => {
+      vi.spyOn(__, 'getEnvToken').mockImplementation(() => {
+        if (error) {
+          throw error;
+        }
+        return token;
+      });
+
+      const actual = await hasToken();
+
+      expect(actual).toEqual(expected);
     });
   });
 });

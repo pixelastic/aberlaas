@@ -1,7 +1,7 @@
 import { _ } from 'golgoth';
 import { firostError, run } from 'firost';
 import { Octokit } from '@octokit/rest';
-import { hostGitRoot } from 'aberlaas-helper';
+import { getEnvToken, hostGitRoot } from 'aberlaas-helper';
 import Gilmore from 'gilmore';
 import parseGithubUrl from 'parse-github-repo-url';
 
@@ -13,10 +13,10 @@ export let __;
  */
 export async function ensureGithubToken() {
   // No token
-  if (!__.token()) {
+  if (!(await __.token())) {
     throw firostError(
       'ABERLAAS_SETUP_NO_GITHUB_TOKEN',
-      "ABERLAAS_GITHUB_TOKEN is not set. Create a Classic token with 'repo' scope at https://github.com/settings/tokens",
+      "ABERLAAS_GITHUB_TOKEN (or ABERLAAS_GITHUB_TOKEN_COMMAND) is not set. Create a Classic token with 'repo' scope at https://github.com/settings/tokens",
     );
   }
 
@@ -59,7 +59,7 @@ export async function getRepoData() {
 export async function octokit(methodPath, options) {
   // Instanciate Octokit if not available
   if (!__.cache.octokit) {
-    const githubToken = __.token();
+    const githubToken = await __.token();
     __.cache.octokit = __.newOctokit({
       auth: githubToken,
       log: {
@@ -84,12 +84,19 @@ __ = {
   },
   noOp: () => {},
   /**
-   * Returns the GitHub token saved in ENV
-   * @returns {string} The GitHub token
+   * Returns the GitHub token, from ENV or from its command
+   * @returns {Promise<string|undefined>} The GitHub token, undefined if none
    */
-  token() {
-    return process.env.ABERLAAS_GITHUB_TOKEN;
+  async token() {
+    try {
+      return await __.getEnvToken('GITHUB');
+    } catch (error) {
+      if (error.code !== 'ABERLAAS_HELPER_NO_TOKEN') {
+        throw error;
+      }
+    }
   },
+  getEnvToken,
   /**
    * Return the value of a git config
    * @param {string} key Config key

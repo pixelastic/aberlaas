@@ -1,3 +1,4 @@
+import { firostError } from 'firost';
 import { __, ensureCircleciToken } from '../ensureCircleciToken.js';
 
 describe('ensureCircleciToken', () => {
@@ -41,6 +42,32 @@ describe('ensureCircleciToken', () => {
       await ensureCircleciToken();
     } catch (error) {
       actual = error?.code;
+    }
+
+    expect(actual).toEqual(expected);
+  });
+
+  it.each([
+    {
+      title: 'no token found',
+      error: firostError('ABERLAAS_HELPER_NO_TOKEN', 'nope'),
+      expected: 'ABERLAAS_RELEASE_NO_CIRCLECI_TOKEN',
+    },
+    {
+      title: 'token command failed',
+      error: firostError('ABERLAAS_HELPER_TOKEN_COMMAND_FAILED', 'nope'),
+      expected: 'ABERLAAS_HELPER_TOKEN_COMMAND_FAILED',
+    },
+  ])('', async ({ error, expected }) => {
+    vi.spyOn(__, 'getEnvToken').mockImplementation(() => {
+      throw error;
+    });
+
+    let actual = null;
+    try {
+      await ensureCircleciToken();
+    } catch (err) {
+      actual = err?.code;
     }
 
     expect(actual).toEqual(expected);
