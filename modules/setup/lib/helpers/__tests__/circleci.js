@@ -40,7 +40,7 @@ describe('setup/helpers/circleci', () => {
         error: firostError('ABERLAAS_HELPER_NO_TOKEN', 'nope'),
         expected: false,
       },
-    ])('', async ({ token, error, expected }) => {
+    ])('$title', async ({ token, error, expected }) => {
       vi.spyOn(__, 'getEnvToken').mockImplementation(() => {
         if (error) {
           throw error;

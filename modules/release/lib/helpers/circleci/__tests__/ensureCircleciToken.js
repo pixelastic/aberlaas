@@ -58,7 +58,7 @@ describe('ensureCircleciToken', () => {
       error: firostError('ABERLAAS_HELPER_TOKEN_COMMAND_FAILED', 'nope'),
       expected: 'ABERLAAS_HELPER_TOKEN_COMMAND_FAILED',
     },
-  ])('', async ({ error, expected }) => {
+  ])('$title', async ({ error, expected }) => {
     vi.spyOn(__, 'getEnvToken').mockImplementation(() => {
       throw error;
     });

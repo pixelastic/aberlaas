@@ -31,7 +31,6 @@ __ = {
   clearCache() {
     __.cache = {};
   },
-  run,
   /**
    * Run ABERLAAS_{SERVICE}_TOKEN_COMMAND and return its trimmed stdout
    * @param {string} variable - Name of the token env variable
@@ -49,7 +48,7 @@ __ = {
       );
     }
 
-    let stdout = '';
+    let stdout;
     try {
       // Silenced, so the token never reaches the terminal
       ({ stdout } = await __.run(command, { stdout: false, stderr: false }));
@@ -69,4 +68,5 @@ __ = {
     }
     return token;
   },
+  run,
 };

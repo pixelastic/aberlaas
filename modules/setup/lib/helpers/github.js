@@ -96,7 +96,6 @@ __ = {
       }
     }
   },
-  getEnvToken,
   /**
    * Return the value of a git config
    * @param {string} key Config key
@@ -118,6 +117,7 @@ __ = {
   newOctokit(...args) {
     return new Octokit(...args);
   },
+  getEnvToken,
   octokit,
   run,
 };
