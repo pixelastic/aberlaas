@@ -1,5 +1,5 @@
 import { firostError } from 'firost';
-import { getEnvToken } from './getEnvToken.js';
+import { getEnvToken } from 'aberlaas-helper';
 
 export let __;
 
@@ -11,7 +11,7 @@ export let __;
  * @throws {Error} When the API answers with a non-2xx status
  */
 export async function callApi(path, options = {}) {
-  const token = __.getEnvToken();
+  const token = await __.getEnvToken('CIRCLECI');
   const { headers: extraHeaders, ...rest } = options;
 
   const response = await __.fetch(`https://circleci.com/api/v2/${path}`, {

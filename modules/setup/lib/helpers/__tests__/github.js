@@ -25,7 +25,7 @@ describe('setup/helpers/github', () => {
       expect(actual).toHaveProperty('code', 'ABERLAAS_SETUP_NO_GITHUB_TOKEN');
       expect(actual).toHaveProperty(
         'message',
-        "ABERLAAS_GITHUB_TOKEN is not set. Create a Classic token with 'repo' scope at https://github.com/settings/tokens",
+        "ABERLAAS_GITHUB_TOKEN (or ABERLAAS_GITHUB_TOKEN_COMMAND) is not set. Create a Classic token with 'repo' scope at https://github.com/settings/tokens",
       );
       expect(__.octokit).not.toHaveBeenCalled();
     });

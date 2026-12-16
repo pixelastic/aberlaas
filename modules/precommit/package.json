@@ -21,7 +21,7 @@
   },
   "main": "./lib/main.js",
   "devDependencies": {
-    "gilmore": "1.4.3",
+    "gilmore": "1.5.0",
     "golgoth": "4.1.1",
     "micromatch": "4.0.8"
   },

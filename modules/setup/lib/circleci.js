@@ -15,9 +15,9 @@ export async function enable() {
   const projectUrl = `https://app.circleci.com/pipelines/github/${username}/${repo}`;
 
   // Fail early if no token available
-  if (!__.hasToken()) {
+  if (!(await __.hasToken())) {
     __.consoleError(
-      'CircleCI: ABERLAAS_CIRCLECI_TOKEN environment variable must be set',
+      'CircleCI: ABERLAAS_CIRCLECI_TOKEN (or ABERLAAS_CIRCLECI_TOKEN_COMMAND) must be set',
     );
     __.consoleInfo('  Create a token at CircleCI account settings');
     __.consoleInfo('  https://circleci.com/account/api\n');

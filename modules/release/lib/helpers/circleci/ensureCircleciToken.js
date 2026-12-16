@@ -1,6 +1,6 @@
 import { firostError } from 'firost';
 import { callApi } from './callApi.js';
-import { getEnvToken } from './getEnvToken.js';
+import { getEnvToken } from 'aberlaas-helper';
 
 export let __;
 
@@ -11,12 +11,19 @@ export let __;
  * @throws {Error} ABERLAAS_RELEASE_CIRCLECI_TOKEN_INVALID if token is expired or revoked
  */
 export async function ensureCircleciToken() {
-  const token = __.getEnvToken();
+  let token;
+  try {
+    token = await __.getEnvToken('CIRCLECI');
+  } catch (error) {
+    if (error.code !== 'ABERLAAS_HELPER_NO_TOKEN') {
+      throw error;
+    }
+  }
   // No token
   if (!token) {
     throw firostError(
       'ABERLAAS_RELEASE_NO_CIRCLECI_TOKEN',
-      'ABERLAAS_CIRCLECI_TOKEN is not set. Create one at https://circleci.com/account/api',
+      'ABERLAAS_CIRCLECI_TOKEN (or ABERLAAS_CIRCLECI_TOKEN_COMMAND) is not set. Create one at https://circleci.com/account/api',
     );
   }
 
