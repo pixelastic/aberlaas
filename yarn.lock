@@ -1632,16 +1632,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@es-joy/jsdoccomment@npm:~1.2.9":
-  version: 1.2.9
-  resolution: "@es-joy/jsdoccomment@npm:1.2.9"
+"@es-joy/jsdoccomment@npm:~1.2.11":
+  version: 1.2.11
+  resolution: "@es-joy/jsdoccomment@npm:1.2.11"
   dependencies:
     "@types/estree": "npm:^1.0.11"
     "@typescript-eslint/types": "npm:^8.74.0"
     comment-parser: "npm:1.4.11"
     esquery: "npm:^1.7.0"
     jsdoc-type-pratt-parser: "npm:~9.5.1"
-  checksum: 10c0/da6b00722de64e0ba233db4532fb631bfd1ff14338c44b6c6bdfda590ab0025ea8e5ea07bc0629d62bae1c20bd7bb71b862d83aba8d32da52813aaadee57df3c
+  checksum: 10c0/717d85ed9f201aa217409854c11ab52cc5ddd88acf5ff71c201ba6fce1965bb6af196b856460542e1ed4a05d83a40c2ccdf1f8a1aa306a5569d37501cfd4e0bd
   languageName: node
   linkType: hard
 
@@ -4848,10 +4848,10 @@ __metadata:
     ci-info: "npm:4.5.0"
     eslint: "npm:10.17.0"
     eslint-config-prettier: "npm:10.2.0"
-    eslint-plugin-import-x: "npm:4.20.2"
-    eslint-plugin-jsdoc: "npm:65.8.3"
+    eslint-plugin-import-x: "npm:4.20.3"
+    eslint-plugin-jsdoc: "npm:65.8.5"
     eslint-plugin-n: "npm:18.6.0"
-    eslint-plugin-package-json: "npm:1.15.0"
+    eslint-plugin-package-json: "npm:1.15.1"
     eslint-plugin-prettier: "npm:5.5.7"
     eslint-plugin-toml: "npm:1.5.1"
     eslint-plugin-vue: "npm:10.13.0"
@@ -9131,16 +9131,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-fix-utils@npm:~0.4.3":
-  version: 0.4.4
-  resolution: "eslint-fix-utils@npm:0.4.4"
+"eslint-fix-utils@npm:~0.5.0":
+  version: 0.5.0
+  resolution: "eslint-fix-utils@npm:0.5.0"
   peerDependencies:
     "@types/estree": ">=1"
     eslint: ">=8"
-  peerDependenciesMeta:
-    "@types/estree":
-      optional: true
-  checksum: 10c0/5c08e1a1b5bf1a6175f5c69e24d93e50de7cc2de3a060fee274f73093767d30d07b91ea88041d82e38e0c95df6bace0883d52d58fdaf23cfb2d0c80876896e78
+  checksum: 10c0/f2cbe5a8a452f386fc52eddd52584be76618ecb5947d10fed7dce31cda0961a899d817dc4f0c25c1a4b6e1a8c56ed6be906e5ede135f464a27e20c52395c4a86
   languageName: node
   linkType: hard
 
@@ -9190,9 +9187,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-import-x@npm:4.20.2":
-  version: 4.20.2
-  resolution: "eslint-plugin-import-x@npm:4.20.2"
+"eslint-plugin-import-x@npm:4.20.3":
+  version: 4.20.3
+  resolution: "eslint-plugin-import-x@npm:4.20.3"
   dependencies:
     cjs-module-lexer: "npm:^2.2.1"
     comment-parser: "npm:^1.4.1"
@@ -9216,16 +9213,16 @@ __metadata:
       optional: true
     eslint-import-resolver-node:
       optional: true
-  checksum: 10c0/da3f1ca652b0a4baed8d3c44e0cceca59eb9e6de07f34e46dec78d224197b0da48d1f777278e64e7227168afc980e59759259acf90bc84b0e97a1a67b90db552
+  checksum: 10c0/14bf69cc1c79512bbe84a9d3d2e02a4c59c561c3559fceb339dfe04f739acbd21314158ca5f612dafc561b19235c32e2d4d4f0db2ca6ea3eee2abc3c4498c550
   languageName: node
   linkType: hard
 
-"eslint-plugin-jsdoc@npm:65.8.3":
-  version: 65.8.3
-  resolution: "eslint-plugin-jsdoc@npm:65.8.3"
+"eslint-plugin-jsdoc@npm:65.8.5":
+  version: 65.8.5
+  resolution: "eslint-plugin-jsdoc@npm:65.8.5"
   dependencies:
     "@es-joy/escodegen": "npm:^5.0.1"
-    "@es-joy/jsdoccomment": "npm:~1.2.9"
+    "@es-joy/jsdoccomment": "npm:~1.2.11"
     "@es-joy/resolve.exports": "npm:1.2.0"
     "@typescript-eslint/utils": "npm:^8.74.0"
     are-docs-informative: "npm:^0.1.1"
@@ -9246,7 +9243,7 @@ __metadata:
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10c0/d19f3cd401e38f655b290586a29100fc81934746efd1116b125463caed6f819297a057322868840b44c01f4dae5f9c24249b51810dd308402a3e8eabf9fafd59
+  checksum: 10c0/3c9638d66380a1599a635028070917d64eb25c5d5d2cc5897fcdc6a6f620286249d703b6356d2f7d7f00504b0ead70cb70185d46da9292ec9241dad73049e341
   languageName: node
   linkType: hard
 
@@ -9276,16 +9273,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-package-json@npm:1.15.0":
-  version: 1.15.0
-  resolution: "eslint-plugin-package-json@npm:1.15.0"
+"eslint-plugin-package-json@npm:1.15.1":
+  version: 1.15.1
+  resolution: "eslint-plugin-package-json@npm:1.15.1"
   dependencies:
     "@altano/repository-tools": "npm:^2.0.1"
     "@types/estree": "npm:^1.0.0"
     change-case: "npm:^5.4.4"
     detect-indent: "npm:^7.0.2"
     detect-newline: "npm:^4.0.1"
-    eslint-fix-utils: "npm:~0.4.3"
+    eslint-fix-utils: "npm:~0.5.0"
     eslint-json-compat-utils: "npm:^0.2.3"
     jsonc-eslint-parser: "npm:^3.1.0"
     package-json-scripts-portability: "npm:^0.0.4"
@@ -9299,7 +9296,7 @@ __metadata:
   peerDependenciesMeta:
     "@eslint/json":
       optional: true
-  checksum: 10c0/17314a0ac8447a6da8725d489f254ba3a3ad3ffce368c70d1fae5ef58cceb5bb16a9eb339561953aabea1b0c6f8c2e6ec6c48f9282dcc62633ddb619fb88832d
+  checksum: 10c0/eddc834200cd182175b1d4570b641d5ccf34696ea85096f6f1075e7726647e16d552156a7363a4b8d5ac206767580ca84dcf700cb679c25610ff0d684e7be551
   languageName: node
   linkType: hard
 
